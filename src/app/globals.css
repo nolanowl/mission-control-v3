@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 10, 10, 10;
+  --background-end-rgb: 10, 10, 10;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+}
+
+.kanban-col {
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.kanban-col::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kanban-col::-webkit-scrollbar-track {
+  background: #1a1d27;
+}
+
+.kanban-col::-webkit-scrollbar-thumb {
+  background: #2a2d3a;
+  border-radius: 2px;
+}
+
+.kanban-col::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
