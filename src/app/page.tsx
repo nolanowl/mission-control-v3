@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import DashboardLayout from '@/components/DashboardLayout'
+import PerformanceMetrics from '@/components/PerformanceMetrics'
 import { supabase } from '@/lib/supabase'
 import { seedDatabase } from '@/lib/seedData'
 import type { Task, TeamMember, ActivityLogEntry } from '@/lib/supabase'
@@ -129,6 +130,30 @@ export default function Dashboard() {
 
   return (
     <DashboardLayout title="Dashboard">
+      {/* Mission Statement */}
+      <div className="relative overflow-hidden rounded-2xl border border-amber-500/20 bg-gradient-to-br from-[#1a1d27] to-[#12141c] p-6">
+        <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-transparent to-amber-500/5 animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="relative">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="text-amber-500 text-xs font-mono uppercase tracking-[0.2em]">◆ Mission Statement</span>
+          </div>
+          <p className="text-lg font-semibold text-white leading-relaxed mb-2">
+            &ldquo;Build an autonomous organization that produces value 24/7 — so Amy can enjoy forest, lake, sunshine, and mountains.&rdquo;
+          </p>
+          <p className="text-sm text-amber-400/60 font-mono">
+            创建一个 24/7 自主运营的公司，持续创造价值
+          </p>
+          <div className="flex items-center gap-4 mt-4 text-xs text-gray-500">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0.5)]"></span>
+              All systems operational
+            </span>
+            <span>Revenue target: $20K/month</span>
+            <span>Phase 1: Pipeline building</span>
+          </div>
+        </div>
+      </div>
+
       {/* Status Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {statusCards.map((card) => (
@@ -139,6 +164,9 @@ export default function Dashboard() {
           </div>
         ))}
       </div>
+
+      {/* Performance Metrics */}
+      <PerformanceMetrics />
 
       {/* Quick Actions */}
       <div className="flex flex-wrap gap-3">
